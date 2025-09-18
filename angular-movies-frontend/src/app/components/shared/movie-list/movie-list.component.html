@@ -1,0 +1,21 @@
+<div class="movie-list">
+  <div *ngFor="let movie of movies" class="movie-card">
+    <div class="movie-poster">
+      <img [src]="movie.posterUrl !== 'N/A' ? movie.posterUrl : '/assets/default-movie.png'" 
+           [alt]="movie.title"
+           (error)="handleImageError($event)">
+    </div>
+    
+    <div class="movie-info">
+      <h3 class="movie-title">{{ movie.title }}</h3>
+      <p class="movie-year">{{ movie.year }}</p>
+      <p class="movie-type">{{ movie.type | titlecase }}</p>
+      
+      <div class="movie-actions">
+        <a [routerLink]="['/movie', movie.imdbId]" class="view-btn">
+          View Details
+        </a>
+      </div>
+    </div>
+  </div>
+</div>

@@ -1,0 +1,131 @@
+<div class="movie-detail-container">
+  <!-- Loading State -->
+  <div *ngIf="isLoading" class="loading-overlay">
+    <div class="loading-spinner"></div>
+    <p>Loading movie details...</p>
+  </div>
+
+  <!-- Error State -->
+  <div *ngIf="errorMessage && !isLoading" class="error-state">
+    <div class="error-icon">⚠️</div>
+    <h2>Oops! Something went wrong</h2>
+    <p>{{ errorMessage }}</p>
+    <button (click)="goBack()" class="back-btn">← Back to Movies</button>
+  </div>
+
+  <!-- Movie Content -->
+  <div *ngIf="movie && !isLoading" class="movie-content">
+    <!-- Back Button -->
+    <button (click)="goBack()" class="back-button">
+      ← Back to Movies
+    </button>
+
+    <!-- Movie Header -->
+    <div class="movie-header">
+      <div class="movie-poster">
+        <img 
+          [src]="movie.posterUrl !== 'N/A' ? movie.posterUrl : 'assets/default-movie.png'" 
+          [alt]="movie.title"
+          (error)="handleImageError($event)"
+          class="poster-image"
+        >
+      </div>
+      
+      <div class="movie-info">
+        <h1 class="movie-title">{{ movie.title }}</h1>
+        
+        <div class="movie-meta">
+          <span class="movie-year">{{ movie.year }}</span>
+          <span class="movie-type">{{ movie.type | titlecase }}</span>
+          <span *ngIf="movie.rating" class="movie-rating">
+            ⭐ {{ movie.rating }}/10
+          </span>
+        </div>
+
+        <!-- Additional Details from OMDB -->
+        <div *ngIf="additionalDetails" class="additional-details">
+          <div class="detail-row">
+            <span class="detail-label">Genre:</span>
+            <span class="detail-value">{{ additionalDetails.Genre || 'N/A' }}</span>
+          </div>
+          
+          <div class="detail-row">
+            <span class="detail-label">Runtime:</span>
+            <span class="detail-value">{{ additionalDetails.Runtime || 'N/A' }}</span>
+          </div>
+          
+          <div class="detail-row">
+            <span class="detail-label">Director:</span>
+            <span class="detail-value">{{ additionalDetails.Director || 'N/A' }}</span>
+          </div>
+          
+          <div class="detail-row">
+            <span class="detail-label">Cast:</span>
+            <span class="detail-value">{{ additionalDetails.Actors || 'N/A' }}</span>
+          </div>
+          
+          <div class="detail-row">
+            <span class="detail-label">Language:</span>
+            <span class="detail-value">{{ additionalDetails.Language || 'N/A' }}</span>
+          </div>
+          
+          <div class="detail-row">
+            <span class="detail-label">Country:</span>
+            <span class="detail-value">{{ additionalDetails.Country || 'N/A' }}</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Plot Section -->
+    <div *ngIf="additionalDetails?.Plot && additionalDetails.Plot !== 'N/A'" class="plot-section">
+      <h3>Synopsis</h3>
+      <p class="movie-plot">{{ additionalDetails.Plot }}</p>
+    </div>
+
+    <!-- Ratings Section -->
+    <div *ngIf="additionalDetails?.Ratings && additionalDetails.Ratings.length > 0" class="ratings-section">
+      <h3>Ratings</h3>
+      <div class="ratings-grid">
+        <div *ngFor="let rating of additionalDetails.Ratings" class="rating-item">
+          <span class="rating-source">{{ rating.Source }}</span>
+          <span class="rating-value">{{ rating.Value }}</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Additional Info -->
+    <div *ngIf="additionalDetails" class="additional-info">
+      <h3>Additional Information</h3>
+      <div class="info-grid">
+        <div class="info-item">
+          <span class="info-label">Released:</span>
+          <span class="info-value">{{ additionalDetails.Released || 'N/A' }}</span>
+        </div>
+        
+        <div class="info-item">
+          <span class="info-label">Box Office:</span>
+          <span class="info-value">{{ additionalDetails.BoxOffice || 'N/A' }}</span>
+        </div>
+        
+        <div class="info-item">
+          <span class="info-label">Production:</span>
+          <span class="info-value">{{ additionalDetails.Production || 'N/A' }}</span>
+        </div>
+        
+        <div class="info-item">
+          <span class="info-label">Website:</span>
+          <span class="info-value">
+            <a *ngIf="additionalDetails.Website && additionalDetails.Website !== 'N/A'" 
+               [href]="additionalDetails.Website" 
+               target="_blank" 
+               class="website-link">
+              Visit Website
+            </a>
+            <span *ngIf="!additionalDetails.Website || additionalDetails.Website === 'N/A'">N/A</span>
+          </span>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

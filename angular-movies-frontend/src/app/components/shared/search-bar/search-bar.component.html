@@ -1,0 +1,12 @@
+<div class="search-bar">
+  <input
+    type="text"
+    [(ngModel)]="searchTerm"
+    (input)="onSearch()"
+    placeholder="Search movies by title, year, or type..."
+    class="search-input"
+  />
+  <button (click)="onSearch()" class="search-btn">
+    🔍
+  </button>
+</div>

@@ -1,0 +1,23 @@
+<div class="dashboard-container">
+  <div class="dashboard-header">
+    <h1>Welcome to Your Movie Dashboard</h1>
+    <p>Browse through the collection of movies added by our admins</p>
+  </div>
+
+  <div class="search-section">
+    <app-search-bar (search)="onSearch($event)"></app-search-bar>
+  </div>
+
+  <div class="movies-section">
+    <h2>Available Movies</h2>
+    
+    <div *ngIf="filteredMovies.length === 0" class="empty-state">
+      <p>No movies available yet. Check back later!</p>
+    </div>
+
+    <app-movie-list 
+      *ngIf="filteredMovies.length > 0"
+      [movies]="filteredMovies">
+    </app-movie-list>
+  </div>
+</div>
